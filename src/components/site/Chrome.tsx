@@ -24,9 +24,9 @@ export function Header({ overPhoto }: { overPhoto: boolean }) {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, [overPhoto]);
-  const dark = !solid;
+  const dark = true;
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-[transform,background-color,border-color] duration-300 ease-brand ${hidden ? "-translate-y-full" : ""} ${solid ? "border-b border-stone bg-porcelain" : "border-b border-transparent bg-transparent dark-zone"}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 transition-[transform,background-color,border-color] duration-300 ease-brand ${hidden ? "-translate-y-full" : ""} ${solid ? "border-b border-hairline bg-ink/95 backdrop-blur-md" : "border-b border-transparent bg-transparent"}`}>
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-6 px-5 lg:px-10">
         <Link to="/" aria-label="i1 Real Estate home"><Logo onDark={dark} /></Link>
         <nav aria-label="Main" className={`hidden items-center gap-8 text-[15px] lg:flex ${dark ? "text-porcelain" : "text-midnight"}`}>
@@ -46,17 +46,17 @@ export function MobileBar() {
   const { open } = useEnquiry();
   const item = "flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[13px]";
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 flex border-t border-stone bg-porcelain pb-[env(safe-area-inset-bottom)] md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 flex border-t border-hairline bg-navy text-ivory pb-[env(safe-area-inset-bottom)] md:hidden">
       <a href={company.phoneHref} onClick={() => track("call")} className={item}><Phone className="size-5" />Call</a>
-      <a href={company.whatsappHref || "#"} onClick={() => track("whatsapp")} aria-label={`WhatsApp ${company.whatsapp}`} className={`${item} border-x border-stone`}><MessageCircle className="size-5" />WhatsApp</a>
-      <button onClick={() => open({ need: "Viewing" })} className={`${item} bg-brand text-porcelain`}>{defaultCta}</button>
+      <a href={company.whatsappHref || "#"} onClick={() => track("whatsapp")} aria-label={`WhatsApp ${company.whatsapp}`} className={`${item} border-x border-hairline`}><MessageCircle className="size-5" />WhatsApp</a>
+      <button onClick={() => open({ need: "Viewing" })} className={`${item} bg-brand text-ivory`}>{defaultCta}</button>
     </div>
   );
 }
 
 export function Footer() {
   return (
-    <footer className="dark-zone bg-midnight pb-28 text-porcelain md:pb-0">
+    <footer className="dark-zone border-t border-hairline bg-ink pb-28 text-porcelain md:pb-0">
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-[72px] lg:grid-cols-12 lg:px-10 lg:py-[120px]">
         <div className="lg:col-span-4">
           <Logo onDark />

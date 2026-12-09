@@ -30,8 +30,18 @@
  */
 
 @theme inline {
-  --font-display: "Bodoni Moda", Georgia, serif;
-  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --color-ink: var(--ink);
+  --color-navy: var(--navy);
+  --color-pearl: var(--pearl);
+  --color-ivory: var(--ivory);
+  --color-muted-dark: var(--muted-dark);
+  --color-slate: var(--slate);
+  --color-champagne: var(--champagne);
+  --color-gold-deep: var(--gold-deep);
+  --color-hairline: var(--hairline);
+  --color-hairline-light: var(--hairline-light);
   --color-brand: var(--brand);
   --color-brand-deep: var(--brand-deep);
   --color-midnight: var(--midnight);
@@ -81,39 +91,51 @@
 }
 
 :root {
-  --radius: 4px;
-  /* i1 brand, sampled from the logo: #00417E. Neutrals per brief. */
-  --brand: oklch(0.3772 0.1185 253.59);
-  --brand-deep: oklch(0.2768 0.0849 252.81);
-  --midnight: oklch(0.198 0.0254 256.49);
-  --graphite: oklch(0.3041 0.0138 261.71);
-  --stone: oklch(0.876 0.0084 91.49);
-  --porcelain: oklch(0.9756 0.0026 106.45);
-  --gradient-night: linear-gradient(160deg, var(--midnight) 20%, var(--brand-deep));
-  --overlay-night: linear-gradient(180deg, color-mix(in oklab, var(--midnight) 55%, transparent), color-mix(in oklab, var(--midnight) 10%, transparent) 40%, color-mix(in oklab, var(--brand-deep) 85%, transparent));
+  /* i1 design system v2: quiet luxury. Exact tokens from the brief. */
+  --radius: 2px;
+  --ink: #0A0F1A;
+  --navy: #111A2C;
+  --pearl: #F6F3EC;
+  --ivory: #F3EEE4;
+  --muted-dark: #B4B0A6;
+  --slate: #4A5160;
+  --champagne: #CDAE72;
+  --gold-deep: #8A6B2F;
+  --brand: #00417E; /* sampled from the i1 logo; primary buttons only, Ivory label (8.8:1) */
+  --brand-deep: #003266;
+  --hairline: color-mix(in srgb, var(--champagne) 25%, transparent);
+  --hairline-light: color-mix(in srgb, var(--slate) 22%, transparent);
+  --gradient-night: linear-gradient(180deg, var(--ink), var(--navy));
+  --overlay-night: linear-gradient(180deg, color-mix(in srgb, var(--ink) 55%, transparent), color-mix(in srgb, var(--ink) 55%, transparent));
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --background: var(--porcelain);
-  --foreground: var(--midnight);
-  --card: var(--porcelain);
-  --card-foreground: var(--midnight);
-  --popover: var(--porcelain);
-  --popover-foreground: var(--midnight);
+  /* Legacy names from step 1 remapped onto the new palette. */
+  --midnight: var(--ink);
+  --graphite: var(--slate);
+  --stone: #D9D3C6;
+  --porcelain: var(--pearl);
+
+  --background: var(--ink);
+  --foreground: var(--ivory);
+  --card: var(--navy);
+  --card-foreground: var(--ivory);
+  --popover: var(--navy);
+  --popover-foreground: var(--ivory);
   --primary: var(--brand);
-  --primary-foreground: var(--porcelain);
-  --secondary: var(--stone);
-  --secondary-foreground: var(--midnight);
-  --muted: oklch(0.94 0.004 100);
-  --muted-foreground: var(--graphite);
-  --accent: oklch(0.94 0.004 100);
-  --accent-foreground: var(--midnight);
-  --destructive: oklch(0.52 0.19 27);
-  --destructive-foreground: var(--porcelain);
-  --border: var(--stone);
-  --input: var(--stone);
-  --ring: var(--brand);
-  --chart-1: var(--brand); --chart-2: var(--graphite); --chart-3: var(--stone); --chart-4: var(--midnight); --chart-5: var(--brand-deep);
-  --sidebar: var(--porcelain); --sidebar-foreground: var(--midnight); --sidebar-primary: var(--brand); --sidebar-primary-foreground: var(--porcelain); --sidebar-accent: var(--stone); --sidebar-accent-foreground: var(--midnight); --sidebar-border: var(--stone); --sidebar-ring: var(--brand);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--navy);
+  --secondary-foreground: var(--ivory);
+  --muted: var(--navy);
+  --muted-foreground: var(--muted-dark);
+  --accent: var(--navy);
+  --accent-foreground: var(--champagne);
+  --destructive: #E07A6B;
+  --destructive-foreground: var(--ink);
+  --border: var(--hairline);
+  --input: var(--hairline);
+  --ring: var(--champagne);
+  --chart-1: var(--champagne); --chart-2: var(--brand); --chart-3: var(--muted-dark); --chart-4: var(--ivory); --chart-5: var(--gold-deep);
+  --sidebar: var(--navy); --sidebar-foreground: var(--ivory); --sidebar-primary: var(--brand); --sidebar-primary-foreground: var(--ivory); --sidebar-accent: var(--ink); --sidebar-accent-foreground: var(--ivory); --sidebar-border: var(--hairline); --sidebar-ring: var(--champagne);
 }
 
 @layer base {
@@ -126,17 +148,22 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-size: 17px;
-    line-height: 1.6;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; }
-  :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 300; line-height: 0.95; letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+  .on-light :focus-visible { outline-color: var(--gold-deep); }
   .dark-zone :focus-visible { outline-color: var(--porcelain); }
 }
 
 @utility num { font-variant-numeric: tabular-nums lining-nums; }
-@utility text-hero { font-size: clamp(44px, 7vw, 104px); line-height: 0.98; }
-@utility measure { max-width: 65ch; }
+@utility text-hero { font-size: clamp(56px, 9vw, 144px); line-height: 0.95; letter-spacing: -0.01em; }
+@utility text-section { font-size: clamp(40px, 5vw, 80px); line-height: 1; letter-spacing: -0.01em; }
+@utility caption { font-size: 12px; letter-spacing: 0.12em; line-height: 1.4; }
+@utility arch { border-radius: 999px 999px 0 0; overflow: hidden; }
+@utility hair { border-color: var(--hairline); }
+@utility measure { max-width: 62ch; }
 @utility bg-night { background-image: var(--gradient-night); }
 @utility bg-overlay-night { background-image: var(--overlay-night); }
 @utility ease-brand { transition-timing-function: var(--ease-out); }

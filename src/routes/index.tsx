@@ -43,8 +43,9 @@ function useCta() {
 }
 
 function Home() {
+  // Step-1 homepage, kept readable on a Pearl base until it is rebuilt on design system v2.
   return (
-    <>
+    <div className="on-light bg-pearl text-ink">
       <Hero />
       <ProofLine />
       <Featured />
@@ -57,7 +58,7 @@ function Home() {
       <Services />
       <Quotes />
       <Appraisal />
-    </>
+    </div>
   );
 }
 

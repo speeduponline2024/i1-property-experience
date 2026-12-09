@@ -35,3 +35,5 @@ use the editor.
 - Buying lens state: src/lib/lens.tsx (sessionStorage + ?buyer=); every CTA reads it.
 - Logo assets are used unaltered; the white logo only appears on dark backgrounds.
 - Tracking tags load only after cookie consent (src/lib/tracking.ts).
+- Design system v2 tokens live in src/styles.css (Tailwind v4 has no config file); reusable pieces in src/components/ds/ (ui.tsx, motion.tsx); /style-guide documents them. Later pages must use these.
+- Photography URLs live in src/content/images.ts, tagged REPLACE_WITH_I1_PHOTO.

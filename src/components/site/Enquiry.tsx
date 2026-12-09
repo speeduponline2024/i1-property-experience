@@ -10,9 +10,9 @@ type Preset = { need?: (typeof enquiryNeeds)[number]; project?: string; note?: s
 const Ctx = createContext<{ open: (p?: Preset) => void }>({ open: () => {} });
 export const useEnquiry = () => useContext(Ctx);
 
-const chip = "min-h-11 rounded-[4px] border px-4 py-2 text-left text-[15px] transition-colors duration-200 ease-brand";
+const chip = "min-h-11 rounded-[2px] border px-4 py-2 text-left text-[15px] transition-colors duration-200 ease-brand";
 const chipState = (on: boolean) =>
-  on ? "border-brand bg-brand text-porcelain" : "border-stone bg-transparent text-midnight hover:border-graphite";
+  on ? "border-champagne bg-champagne text-ink" : "border-hairline bg-transparent text-ivory hover:border-champagne";
 
 export function EnquiryProvider({ children }: { children: ReactNode }) {
   const { lens, setLens } = useLens();
@@ -61,12 +61,12 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider value={{ open }}>
       {children}
       <Sheet open={isOpen} onOpenChange={setOpen}>
-        <SheetContent side="right" className="w-full overflow-y-auto border-l border-stone bg-porcelain p-0 sm:max-w-[480px] [&>button]:hidden">
-          <div className="flex items-center justify-between border-b border-stone px-6 py-4">
+        <SheetContent side="right" className="w-full overflow-y-auto border-l border-hairline bg-navy text-ivory p-0 sm:max-w-[480px] [&>button]:hidden">
+          <div className="flex items-center justify-between border-b border-hairline px-6 py-4">
             {step > 1 ? (
               <button onClick={() => setStep(step - 1)} className="flex min-h-11 items-center gap-2 text-[15px]"><ArrowLeft className="size-4" /> Back</button>
-            ) : <span className="num text-[15px] text-graphite">Step 1 of 3</span>}
-            {step > 1 && <span className="num text-[15px] text-graphite">Step {step} of 3</span>}
+            ) : <span className="num text-[15px] text-muted-dark">Step 1 of 3</span>}
+            {step > 1 && <span className="num text-[15px] text-muted-dark">Step {step} of 3</span>}
             <button onClick={() => setOpen(false)} aria-label="Close" className="grid size-11 place-items-center"><X className="size-5" /></button>
           </div>
           <div className="px-6 py-8">
@@ -74,7 +74,7 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
               {step === 1 ? "How can we help?" : step === 2 ? "Budget and timing" : "Where can we reach you?"}
             </SheetTitle>
             <SheetDescription className="sr-only">A three-step enquiry form.</SheetDescription>
-            {preset.project && <p className="mt-2 text-graphite">About {preset.project}</p>}
+            {preset.project && <p className="mt-2 text-muted-dark">About {preset.project}</p>}
 
             {step === 1 && (
               <div className="mt-8 space-y-8">
@@ -88,7 +88,7 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
                   ))}
                     <button type="button" aria-pressed={buyer === "other"} onClick={() => setBuyer("other")} className={`${chip} ${chipState(buyer === "other")}`}>Selling or letting</button>
                   </div></fieldset>
-                <button onClick={() => setStep(2)} disabled={!need} className="min-h-12 w-full rounded-[4px] bg-brand px-6 text-porcelain disabled:opacity-50">Next</button>
+                <button onClick={() => setStep(2)} disabled={!need} className="min-h-12 w-full rounded-[2px] bg-brand px-6 text-ivory disabled:opacity-50">Next</button>
               </div>
             )}
             {step === 2 && (
@@ -101,7 +101,7 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
                   <div className="grid grid-cols-2 gap-2">{timings.map((t) => (
                     <button type="button" key={t} aria-pressed={timing === t} onClick={() => setTiming(t)} className={`${chip} ${chipState(timing === t)}`}>{t}</button>
                   ))}</div></fieldset>
-                <button onClick={() => setStep(3)} className="min-h-12 w-full rounded-[4px] bg-brand px-6 text-porcelain">Next</button>
+                <button onClick={() => setStep(3)} className="min-h-12 w-full rounded-[2px] bg-brand px-6 text-ivory">Next</button>
               </div>
             )}
             {step === 3 && (
@@ -110,17 +110,17 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
                 <Field label="Email" name="email" type="email" autoComplete="email" />
                 <div><label className="mb-1.5 block text-[15px] font-medium" htmlFor="phone">Phone</label>
                   <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-2">
-                    <input aria-label="Country code" name="cc" defaultValue={buyer === "abroad" ? "+91" : "+44"} className="min-h-12 rounded-[4px] border border-stone bg-transparent px-3 num" />
-                    <input id="phone" name="phone" type="tel" required autoComplete="tel-national" className="min-h-12 rounded-[4px] border border-stone bg-transparent px-3 num" />
+                    <input aria-label="Country code" name="cc" defaultValue={buyer === "abroad" ? "+91" : "+44"} className="min-h-12 rounded-[2px] border border-hairline bg-transparent px-3 num" />
+                    <input id="phone" name="phone" type="tel" required autoComplete="tel-national" className="min-h-12 rounded-[2px] border border-hairline bg-transparent px-3 num" />
                   </div></div>
                 <Field label="Best time to call, in your time zone" name="bestTime" required={false} placeholder="e.g. weekdays after 6pm" />
-                <label className="flex items-start gap-3 text-[15px] text-graphite">
-                  <input type="checkbox" name="marketing" className="mt-1 size-5 accent-brand" />
+                <label className="flex items-start gap-3 text-[15px] text-muted-dark">
+                  <input type="checkbox" name="marketing" className="mt-1 size-5 accent-champagne" />
                   <span>Optional: send me new homes and market updates by email.</span>
                 </label>
-                <p className="text-[15px] text-graphite">We use your details only to answer this enquiry. Read our <a className="underline" href={company.currentSite}>privacy policy</a>.</p>
-                <button className="min-h-12 w-full rounded-[4px] bg-brand px-6 text-porcelain">Send enquiry</button>
-                <p className="border-t border-stone pt-4 text-[15px] text-graphite">What happens next: a named member of our team replies within one working day, at the time you chose.</p>
+                <p className="text-[15px] text-muted-dark">We use your details only to answer this enquiry. Read our <a className="underline" href={company.currentSite}>privacy policy</a>.</p>
+                <button className="min-h-12 w-full rounded-[2px] bg-brand px-6 text-ivory">Send enquiry</button>
+                <p className="border-t border-hairline pt-4 text-[15px] text-muted-dark">What happens next: a named member of our team replies within one working day, at the time you chose.</p>
               </form>
             )}
           </div>
@@ -133,6 +133,6 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
 function Field({ label, name, type = "text", required = true, ...rest }: { label: string; name: string; type?: string; required?: boolean; autoComplete?: string; placeholder?: string }) {
   return (
     <div><label className="mb-1.5 block text-[15px] font-medium" htmlFor={name}>{label}</label>
-      <input id={name} name={name} type={type} required={required} {...rest} className="min-h-12 w-full rounded-[4px] border border-stone bg-transparent px-3" /></div>
+      <input id={name} name={name} type={type} required={required} {...rest} className="min-h-12 w-full rounded-[2px] border border-hairline bg-transparent px-3" /></div>
   );
 }

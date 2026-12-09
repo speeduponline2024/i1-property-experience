@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as StyleGuideRouteImport } from './routes/style-guide'
 import { Route as SystemRouteImport } from './routes/system'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StyleGuideRoute = StyleGuideRouteImport.update({
+  id: '/style-guide',
+  path: '/style-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SystemRoute = SystemRouteImport.update({
@@ -38,12 +44,14 @@ const ThankYouRoute = ThankYouRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/projects': typeof ProjectsRoute
+  '/style-guide': typeof StyleGuideRoute
   '/system': typeof SystemRoute
   '/thank-you': typeof ThankYouRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/projects': typeof ProjectsRoute
+  '/style-guide': typeof StyleGuideRoute
   '/system': typeof SystemRoute
   '/thank-you': typeof ThankYouRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/projects': typeof ProjectsRoute
+  '/style-guide': typeof StyleGuideRoute
   '/system': typeof SystemRoute
   '/thank-you': typeof ThankYouRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/projects' | '/system' | '/thank-you'
+  fullPaths: '/' | '/projects' | '/style-guide' | '/system' | '/thank-you'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/projects' | '/system' | '/thank-you'
-  id: '__root__' | '/' | '/projects' | '/system' | '/thank-you'
+  to: '/' | '/projects' | '/style-guide' | '/system' | '/thank-you'
+  id: '__root__' | '/' | '/projects' | '/style-guide' | '/system' | '/thank-you'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ProjectsRoute: typeof ProjectsRoute
+  StyleGuideRoute: typeof StyleGuideRoute
   SystemRoute: typeof SystemRoute
   ThankYouRoute: typeof ThankYouRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/style-guide': {
+      id: '/style-guide'
+      path: '/style-guide'
+      fullPath: '/style-guide'
+      preLoaderRoute: typeof StyleGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/system': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ProjectsRoute: ProjectsRoute,
+  StyleGuideRoute: StyleGuideRoute,
   SystemRoute: SystemRoute,
   ThankYouRoute: ThankYouRoute,
 }
