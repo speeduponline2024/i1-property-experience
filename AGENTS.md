@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All site copy and listings live in src/content/site.ts so it can move to a CMS later.
+- Stamp duty / mortgage maths live in src/lib/stamp-duty.ts with tests in src/test/stamp-duty.test.ts; England rates as of 8 Dec 2026.
+- Buying lens state: src/lib/lens.tsx (sessionStorage + ?buyer=); every CTA reads it.
+- Logo assets are used unaltered; the white logo only appears on dark backgrounds.
+- Tracking tags load only after cookie consent (src/lib/tracking.ts).
